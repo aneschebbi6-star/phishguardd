@@ -1,0 +1,137 @@
+# PhishGuard
+
+**PhishGuard** est une application web éducative qui simule une messagerie ciblée par des tentatives d’hameçonnage. Elle permet d’explorer des e-mails fictifs, d’inspecter leurs liens et de comprendre les principaux signaux heuristiques associés à une URL ou à un message.
+
+Le projet est entièrement statique : HTML, CSS et JavaScript natifs. Il ne nécessite aucune dépendance ni aucun compte externe.
+
+## Apercu
+
+- Messagerie de démonstration composée de neuf e-mails fictifs.
+- Analyse automatique des adresses d'expediteur, du contenu et des liens.
+- Scanner manuel pour les URL HTTP et HTTPS.
+- Classement des messages en risques faible, suspect ou eleve.
+- Boite de reception, messages suspects, corbeille et tableau de bord.
+- Etat de lecture, de signalement et de suppression conserve dans le navigateur.
+- Affichage des URL et du contenu HTML en texte brut, sans activation des liens.
+
+## Demarrage rapide
+
+### Prérequis
+
+- Python 3 pour servir les fichiers localement.
+- Node.js 22 ou une version ultérieure pour exécuter les tests.
+
+### Lancer l'application
+
+Depuis le dossier du projet :
+
+```powershell
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Puis ouvrez <http://127.0.0.1:8000>.
+
+Le serveur HTTP est nécessaire pour charger le fichier `data/emails.json` et les modules JavaScript. Le projet peut également être déployé sur un hébergement statique en conservant l’arborescence.
+
+## Utilisation
+
+### Boite de reception
+
+- Sélectionnez un message pour marquer sa lecture et afficher son contenu.
+- Consultez son score, ses regles declenchees et les liens detectes.
+- Inspectez un lien pour connaitre son domaine reel sans l'ouvrir.
+- Signalez ou supprimez un message selon l'exercice souhaite.
+
+### Messages suspects
+
+Cette vue rassemble les messages ayant un niveau de risque suspect ou eleve, ainsi que les messages signales manuellement.
+
+### Corbeille
+
+Les messages supprimés restent accessibles dans la corbeille. Ils peuvent être restaurés depuis leur fiche de lecture.
+
+### Scanner URL
+
+Saisissez une adresse absolue commençant par `http://` ou `https://`. Le scanner vérifie notamment :
+
+- l'utilisation d'une adresse IP ;
+- une connexion HTTP sans HTTPS ;
+- une ressemblance entre le domaine et une marque fictive locale ;
+- la validite du protocole et de l'adresse.
+
+Les adresses invalides ou les protocoles non pris en charge sont affichés comme « Non analysable ».
+
+### Tableau de bord
+
+Le tableau de bord présente la répartition des neuf messages par niveau de risque et compte les signalements réalisés dans cette session.
+
+## Fonctionnement de l'analyse
+
+| Signal detecte | Points |
+| --- | ---: |
+| Domaine ressemblant a une marque fictive hors de son domaine officiel | 30 |
+| Adresse IP utilisee comme hote | 20 |
+| Demande de mot de passe ou de donnees sensibles | 25 |
+| Expression d'urgence ou de menace | 15 |
+| Connexion HTTP sans HTTPS | 10 |
+
+Les scores sont plafonnes a 100 :
+
+- **0 a 29** : risque faible ;
+- **30 a 59** : suspect ;
+- **60 a 100** : risque eleve.
+
+Pour un e-mail, le moteur cumule les signaux du contenu, de l’expéditeur et du lien ayant obtenu le score URL le plus élevé. Les règles identiques sont dédoublées puis dédupliquées. Pour une URL saisie manuellement, seules les règles propres à cette URL sont appliquées.
+
+Les marques, domaines et exemples fournis sont fictifs. Cette demonstration utilise des hôtes dans les zones `.example`, conformément à leur usage pédagogique.
+
+## Limites importantes
+
+- Le score est heuristique : il ne constitue ni une certitude ni une probabilite d'hameconnage.
+- Une adresse HTTPS legitime peut etre frauduleuse, tandis qu'un score faible ne garantit pas la securite.
+- Les comparaisons utilisent une petite liste locale de marques fictives.
+- La reconnaissance des demandes sensibles et des expressions d'urgence s'appuie sur des motifs en francais.
+- L'application ne se connecte a aucun serveur de messagerie et n'envoie aucune analyse vers un service tiers.
+- Aucun lien fourni dans les e-mails n'est ouvert automatiquement. Le navigateur ne contacte pas les domaines inspectes.
+
+## Confidentialite et securite
+
+PhishGuard charge uniquement `data/emails.json` depuis son propre serveur. Les URL saisies restent dans la page et les liens restent affichés sous forme de texte.
+
+La seule information persistante est l'etat des messages dans `localStorage`, sous la clé `phishguard:mail-state:v1` :
+
+- message lu ;
+- message signale ;
+- message supprime.
+
+La directive CSP présente dans `index.html` limite les scripts aux ressources locales et interdit les chargements externes. Le bouton « Réinitialiser les états » efface les trois indicateurs pour tous les messages.
+
+## Tests
+
+Exécutez la suite de tests depuis la racine du projet :
+
+```powershell
+node --test tests/detector.test.mjs
+```
+
+Les tests couvrent notamment :
+
+- la classification des neuf messages ;
+- les domaines officiels et imités ;
+- les adresses IPv4 et IPv6 ;
+- les URL relatives, invalides et les protocoles non pris en charge ;
+- l'extraction des liens ;
+- la combinaison et la déduplication des règles.
+
+## Structure du projet
+
+```text
+.
+├── index.html             Interface et navigation
+├── css/style.css          Mise en page et composants
+├── js/app.js              Interface, vues et persistance locale
+├── js/detector.js         Analyse heuristique des URL et messages
+├── data/emails.json       Jeux de données fictifs
+├── tests/detector.test.mjs Tests Node.js
+└── output/                Livrables de présentation
+```

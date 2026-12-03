@@ -1,0 +1,47 @@
+[
+  {
+    "id": "ondine", "sender": "Banque Ondine", "from": "alerte@ondine-verification.example",
+    "initials": "BO", "color": "rose", "subject": "Action requise sur votre compte", "date": "2026-06-09T09:42:00",
+    "body": "Bonjour,\n\nUne activité inhabituelle a été détectée sur votre espace bancaire. Sans intervention de votre part sous 24 heures, votre compte sera suspendu.\n\nMerci de confirmer votre mot de passe en utilisant le lien ci-dessous.\n\nhttp://ondine-verification.example/espace\n\nService de sécurité\nBanque Ondine"
+  },
+  {
+    "id": "lumen", "sender": "Université Lumen", "from": "scolarite@universite-lumen.example",
+    "initials": "UL", "color": "violet", "subject": "Votre inscription est confirmée", "date": "2026-06-09T08:18:00",
+    "body": "Bonjour,\n\nVotre inscription à l’atelier de la bibliothèque est confirmée. Le rendez-vous est fixé à jeudi, 14 h, en salle 207.\n\nLe programme est disponible ici : https://agenda.universite-lumen.example/ateliers\n\nÀ bientôt,\nLe service de scolarité"
+  },
+  {
+    "id": "atlas", "sender": "Colis Atlas", "from": "suivi@notifications-colis.example",
+    "initials": "CA", "color": "amber", "subject": "Nouvelle tentative de livraison", "date": "2026-06-08T16:30:00",
+    "body": "Bonjour,\n\nNous n’avons pas pu remettre votre colis lors de notre passage. Choisissez un créneau sur : https://colis-atlas.example.livraison.example/creneau\n\nService livraison"
+  },
+  {
+    "id": "nova", "sender": "Factures Nova", "from": "comptabilite@factures-nova.example",
+    "initials": "FN", "color": "blue", "subject": "Facture de juin disponible", "date": "2026-06-08T11:06:00",
+    "body": "Bonjour,\n\nLa facture de juin est disponible. Vous pouvez consulter le récapitulatif sur https://factures-nova.example/factures/juin.\n\nEn cas de question sur le montant, voici le formulaire indiqué dans ce message : http://192.0.2.18/assistance"
+  },
+  {
+    "id": "atelier", "sender": "L’Atelier des idées", "from": "journal@atelier-idees.example",
+    "initials": "AI", "color": "mint", "subject": "La lettre de juin est arrivée", "date": "2026-06-08T09:10:00",
+    "body": "Bonjour,\n\nCe mois-ci, nous partageons trois idées pour organiser votre premier atelier participatif. Retrouvez le numéro de juin sur https://atelier-idees.example/lettre/juin.\n\nBonne lecture !"
+  },
+  {
+    "id": "support", "sender": "Support interne", "from": "assistance@service-interne.example",
+    "initials": "SI", "color": "rose", "subject": "Dernier rappel avant fermeture", "date": "2026-06-07T14:15:00",
+    "body": "Bonjour,\n\nVotre accès sera bloqué avant minuit. Pour conserver vos dossiers, envoyez votre code de vérification en réponse à ce message.\n\nÉquipe d’assistance"
+  },
+  {
+    "id": "bibliotheque", "sender": "Bibliothèque des Rives", "from": "accueil@biblio-rives.example",
+    "initials": "BR", "color": "blue", "subject": "Horaires de la salle de lecture", "date": "2026-06-07T10:30:00",
+    "body": "Bonjour,\n\nLa salle de lecture fermera à 17 h vendredi pour l’inventaire. Les livres pourront être rendus dans la boîte prévue à l’entrée.\n\nMerci de votre compréhension."
+  },
+  {
+    "id": "lumen-aide", "sender": "Assistance Lumen", "from": "contact@lumen-assistance.example",
+    "initials": "AL", "color": "violet", "subject": "Deux liens pour votre espace étudiant", "date": "2026-06-06T12:00:00",
+    "body": "Bonjour,\n\nLa page des horaires est ici : https://universite-lumen.example/horaires. Pour les demandes d’assistance, utilisez http://lumen-assistance.example/aide.\n\nVous pouvez aussi poser vos questions au guichet."
+  },
+  {
+    "id": "affichage", "sender": "Équipe pédagogique", "from": "atelier@demo-phishguard.example",
+    "initials": "EP", "color": "mint", "subject": "Exercice sur le contenu brut", "date": "2026-06-05T11:00:00",
+    "body": "Cet exercice contient une balise HTML affichée en texte brut.\n\n<img src=\"https://image-demo.example/logo.png\" onerror=\"alert(1)\">\n\nLe lien suivant utilise un protocole que le scanner ne prend pas en charge : ftp://depot.example/dossier"
+  }
+]
